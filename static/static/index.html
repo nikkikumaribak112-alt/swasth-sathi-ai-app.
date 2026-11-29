@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>Swasthya Saathi AI</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<main class="wrap">
+
+    <header>
+        <div class="logo">✚</div>
+
+        <div>
+            <h1>Swasthya Saathi AI</h1>
+            <p>आवाज़ से स्वास्थ्य संबंधी सामान्य जानकारी</p>
+        </div>
+    </header>
+
+    <section class="panel">
+
+        <label for="language">
+            भाषा / Language
+        </label>
+
+        <select id="language">
+            <option value="hi">हिंदी</option>
+            <option value="en">English</option>
+        </select>
+
+        <label for="question">
+            अपनी परेशानी लिखें या बोलें
+        </label>
+
+        <textarea
+            id="question"
+            rows="4"
+            placeholder="उदाहरण: मुझे बुखार है">
+        </textarea>
+
+        <div class="actions">
+
+            <button id="speak" class="secondary">
+                🎙️ बोलें
+            </button>
+
+            <button id="send">
+                जानकारी प्राप्त करें
+            </button>
+
+        </div>
+
+        <p id="status"></p>
+
+    </section>
+
+    <section class="answer" id="answer" hidden>
+
+        <h2>सामान्य जानकारी</h2>
+
+        <p id="answerText"></p>
+
+        <button id="read" class="secondary">
+            🔊 जवाब सुनें
+        </button>
+
+    </section>
+
+    <footer>
+        यह केवल शैक्षिक डेमो है।
+        यह बीमारी का निदान या दवा नहीं बताता।
+        आपात स्थिति में तुरंत चिकित्सा सहायता लें।
+    </footer>
+
+</main>
+
+<script src="/static/app.js"></script>
+
+</body>
+</html>
