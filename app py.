@@ -1,0 +1,54 @@
+from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+app = FastAPI(title="Swasthya Saathi AI")
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+
+class Question(BaseModel):
+    text: str
+    language: str = "hi"
+
+
+@app.get("/")
+def home():
+    return FileResponse("static/index.html")
+
+
+@app.post("/ask")
+def ask(q: Question):
+    text = q.text.lower().strip()
+
+    urgent_words = [
+        "सीने में दर्द", "सांस नहीं", "बेहोश",
+        "खून", "chest pain", "difficulty breathing",
+        "unconscious", "heavy bleeding"
+    ]
+
+    if any(word in text for word in urgent_words):
+        hi = "यह आपात स्थिति हो सकती है। कृपया तुरंत स्थानीय आपातकालीन सेवा या नजदीकी अस्पताल से मदद लें।"
+        en = "This may be an emergency. Please contact local emergency services or go to the nearest hospital now."
+
+    elif any(word in text for word in ["बुखार", "fever", "ताप"]):
+        hi = "बुखार के कई कारण हो सकते हैं। आराम करें और पर्याप्त तरल लें। बुखार बना रहे या बढ़े तो डॉक्टर से सलाह लें।"
+        en = "Fever can have many causes. Rest and drink enough fluids. Consult a healthcare professional if it persists or worsens."
+
+    elif any(word in text for word in ["खांसी", "cough"]):
+        hi = "खांसी के कई कारण हो सकते हैं। पानी पीते रहें और धुएँ से बचें। सांस लेने में परेशानी या लक्षण बिगड़ने पर डॉक्टर से मिलें।"
+        en = "Cough can have many causes. Stay hydrated and avoid smoke. Seek medical advice if symptoms worsen."
+
+    elif any(word in text for word in ["सिर दर्द", "headache", "सिरदर्द"]):
+        hi = "सिरदर्द के अलग-अलग कारण हो सकते हैं। आराम करें और पानी पिएँ। अचानक बहुत तेज दर्द या गंभीर लक्षण होने पर चिकित्सा सहायता लें।"
+        en = "Headaches have different causes. Rest and drink water. Seek urgent medical help for a sudden severe headache."
+
+    else:
+        hi = "मैं सीमित सामान्य जानकारी दे सकता/सकती हूँ। कृपया बताएं कि यह कब से है और क्या कोई अन्य लक्षण भी हैं। व्यक्तिगत सलाह के लिए डॉक्टर से बात करें।"
+        en = "I can offer limited general information. Please share how long this has been happening and whether there are other symptoms. Contact a clinician for personal advice."
+
+    return {
+        "answer": en if q.language == "en" else hi,
+        "notice": "Demo only: not a diagnosis, prescription, or substitute for a clinician."
+    }
